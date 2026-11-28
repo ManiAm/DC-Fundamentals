@@ -67,7 +67,7 @@ Depending on how much computing power, memory, or storage a specific job require
 
 | Form Factor  | Height                     | Description & Hardware Profile                                                                                                                                                                        | Typical Use Cases                                                                                  |
 | ------------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 1U Server    | 1.75 inches                | The standard "pizza box" server. Extremely dense, usually containing 1-2 CPUs, standard RAM, and limited internal storage. Fans must spin very fast (and loud) to cool the tightly packed components. | Web hosting, basic application servers, domain controllers, firewalls.                             |
+| 1U Server    | 1.75 inches                | The standard "pizza box" server. Extremely dense, usually containing 1-2 CPUs, standard RAM, and limited internal storage. Fans must spin at very high speeds to cool the tightly packed components, generating significant noise. | Web hosting, basic application servers, domain controllers, firewalls.                             |
 | 2U Server    | 3.5 inches                 | The "sweet spot" for most enterprise data centers. Twice as thick as a 1U, allowing for larger cooling fans, dual power supplies, and significantly more hard drives in the front chassis.            | Database servers, virtualization hosts (running multiple virtual machines), heavy storage servers. |
 | 4U Server    | 7.0 inches                 | A massive, heavy chassis. It provides maximum internal space for specialized hardware, massive arrays of hard drives, or large PCIe expansion cards.                                                  | Artificial Intelligence (AI) training clusters loaded with GPUs, massive data warehousing.         |
 | Blade Server | Varies (e.g., 10U Chassis) | Instead of independent rack servers, multiple ultra-thin "blades" slide into a massive shared chassis. The chassis provides shared power, cooling, and networking to all the blades inside it.        | High-performance computing (HPC), environments requiring extreme density and simplified cabling.   |
@@ -94,7 +94,7 @@ If you look at a standard desktop PC or workstation, it is usually a vertical to
 
 In the IT industry, any 1U (1.75-inch tall) rack-mounted device — server or switch — is colloquially called a **pizza box** because it closely resembles a flat, square delivery box.
 
-A **white Box** refers to generic, unbranded hardware assembled from commercial off-the-shelf components, rather than being bought from a premium, name-brand vendor (like Dell, HP, or Cisco).
+A **White Box** refers to generic, unbranded hardware assembled from commercial off-the-shelf components, rather than being bought from a premium, name-brand vendor (like Dell, HP, or Cisco).
 
 - **White Box Servers:** A company might buy a white box server from an Original Design Manufacturer (ODM). It performs the same function as a branded server but costs significantly less because the buyer is not paying for the brand name or proprietary management software.
 
@@ -144,7 +144,7 @@ Before servers can be installed, the physical room must be engineered to handle 
 
 ### The Raised Floor System
 
-Most traditional data centers suspend the room's floor 18 to 36 inches above the building's true concrete slab. Because concrete slabs are rarely level and flex under weight, a raised floor provides a flat, highly customizable surface for rolling, aligning, and powering heavy server cabinets.
+Most traditional data centers suspend the room's floor 18 to 36 inches above the building's true concrete slab. Because concrete slabs are rarely perfectly level and can flex under heavy loads, a raised floor provides a flat, highly customizable surface for rolling, aligning, and powering heavy server cabinets.
 
 <img src="../pics/raised_floor.jpg" width="500"/>
 
@@ -161,21 +161,81 @@ Once the floor is raised, the resulting hollow space underneath is called the **
 
 Over the past several decades, the massive increase in hyperscale hardware and bandwidth requirements forced a fundamental shift in data center cable design. Historically, routing cross-connects and trunk cables under the raised floor was convenient. However, as cable density exploded, these underfloor pathways became a major liability. Thick bundles of cable choked the subfloor air plenum, driving up ambient temperatures and ruining cooling efficiency.
 
-To solve this, modern facilities migrated all data cabling (both fiber and copper) to overhead suspended trays. This move provides three distinct advantages:
+To solve this, modern facilities migrated data cabling to overhead systems. This move provides three distinct advantages:
 
 - **Unobstructed Cooling**: It keeps the under-floor plenum completely clear for pressurized chilled air.
-
 - **Accessibility**: Cables are visible and accessible for tracing and maintenance without lifting heavy floor tiles in a live environment.
-
 - **Isolation**: It physically separates low-voltage data cables from high-voltage power, reducing electromagnetic interference.
 
-<img src="../pics/overhead.jpg" width="300"/>
+When you look up at the ceiling of a real data center, you will not see just one type of overhead system. You will see several physically distinct systems mounted at different levels, each designed for a specific category of cable. The industry refers to this family of systems collectively as **cable containment**. The following table shows the five primary types:
 
-While overhead trays solve the airflow problem, they introduce a new challenge: strict capacity limits. Unlike the deep underfloor plenum, suspended trays must abide by strict structural and code standards.
+| Containment Type         | Cable Types Typically Carried                                                                                                                                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cable Ladder             | Heavy power feeders — thick copper conductors (4/0 AWG – 750 kcmil, THHN/XHHW-2) from transformers, UPS systems, and generators to switchgear and Floor PDUs; equipment grounding conductors; large-count fiber trunks   |
+| Perforated Cable Tray    | Mixed runs — medium-weight power cables (TC-ER tray cable, THHN/XHHW-2 building wire), control and instrumentation cables (BMS/DCIM sensors, HVAC controls), VFD cables to CRAC/CRAH units, fire alarm cables (FPLP)    |
+| Wire Mesh Basket Tray    | Data and networking — fiber optic patch cables (OM3/OM4 multimode, OS2 singlemode), Ethernet copper (Cat6a U/UTP and F/UTP), Direct-Attach Copper (DAC), Active Optical Cables (AOC)                                     |
+| Electrical Conduit Pipes | Individual protected circuits — power building wire (THHN/XHHW-2), dedicated fire alarm circuits (FPLP, in red-painted conduit), BMS and security wiring, outdoor and underground runs, short equipment drops from trays  |
+| Cable Trunking           | Enclosed specialty runs — fiber optic cables (via FiberRunner or similar enclosed pathways), BMS/DCIM sensor wiring, security and access control cables, zone-transition data/control cables                               |
 
-The Telecommunications Industry Association (TIA-942) standard limits cable tray capacity to a strict 40 percent fill rate, while the National Electrical Code (NEC Article 392) caps it at 50 percent. Because engineers can legally use less than half of the tray's physical volume, the outer diameter and weight of high-core-count fiber cables are critical design factors.
+<img src="../pics/cable-containment.png" width="550"/>
 
-This strict fill-rate standard is precisely why modern fiber trays have evolved from a mere 6 inches wide in the early 2000s to massive 24-inch wide trays today.
+**Cable Ladder**
+
+A cable ladder looks exactly like its name suggests: two parallel metal side rails connected by evenly spaced horizontal rungs, forming a structure that resembles a long, flat ladder mounted horizontally under the ceiling.
+
+A cable ladder has no solid bottom at all. Cables rest directly on the individual rungs and are tied down to them at regular intervals. This fully open construction provides maximum airflow around the cables, which is critical for heavy power cables that generate significant heat under load. The rung-and-rail design also gives cable ladders a superior weight-to-span ratio, meaning they can bridge longer distances between ceiling supports (up to 6 to 8 meters for heavy-duty models) without sagging. This reduces the number of mounting brackets needed and simplifies installation across large open ceilings.
+
+Cable ladders are the workhorse of the data center's **grey space** — the electrical plant rooms, generator halls, and main power distribution corridors. They carry the heaviest cables in the facility: thick copper power feeders running from transformers and UPS systems down to the Floor PDUs, and large trunk cables running along the main distribution backbone. Because power cables produce heat proportional to the current they carry, the unrestricted ventilation of a ladder is essential to keep conductor temperatures within safe operating limits.
+
+**Perforated Cable Tray**
+
+A perforated cable tray is a continuous metal channel with raised sides and a flat bottom punched with rows of slots or holes. Think of it as a shallow metal gutter with ventilation holes drilled through the floor of the gutter.
+
+The continuous bottom provides full support underneath every cable, preventing thin or delicate cables from sagging or drooping between gaps. The perforations serve two purposes: they allow air to circulate around the cables (helping dissipate heat), and they act as convenient anchor points where technicians can thread zip ties or cable clamps to keep bundles organized. Because the base is mostly solid, perforated trays also offer moderate protection against dust and falling debris compared to fully open systems.
+
+In a data center, perforated trays are commonly used for mixed cable runs — routes that carry a combination of power, control, and data cabling — and for secondary distribution paths branching off a main backbone. They are also a good choice for vertical risers (cables running up or down between floors), where the continuous base prevents cables from sliding downward under their own weight.
+
+**Wire Mesh Basket Tray**
+
+A wire mesh basket tray is a lightweight, U-shaped channel made entirely from welded steel wire, forming an open grid structure. If the perforated tray is a metal gutter with holes, a wire mesh basket is closer to a steel fishing net bent into a tray shape.
+
+The defining advantage of wire mesh is its openness — a typical basket is roughly 90 percent open air. This provides the best ventilation and visibility of any containment type. Technicians can see every cable from any angle, trace individual runs without lifting covers, and add or remove cables at any point along the route simply by laying them into the basket from the side or top. Because the mesh is flexible, installers can cut and form direction changes in the field without ordering specialized fittings, making it the fastest containment type to install and modify.
+
+Wire mesh baskets dominate the data center **white space** — the server halls where the racks live. They are the go-to system for routing fiber optic patch cables, Ethernet copper cables (Cat6a and above), and direct-attach copper (DAC) between Top-of-Rack switches and patch panels. Because data center networks are constantly evolving (racks are added, reconfigured, or decommissioned), the ability to quickly reroute cables through a mesh basket without specialized tools is a significant operational advantage. Wire mesh baskets are not suitable for heavy power cables — the mesh is not load-rated for that application.
+
+> When fiber is routed through a wire mesh basket, best practice is to install a solid liner or an enclosed fiber pathway (like Panduit FiberRunner) inside the basket to prevent the delicate glass strands from pressing against the wire edges, which can cause microbending and signal loss.
+
+**Electrical Conduit Pipes**
+
+Electrical conduit is a rigid or flexible tube — typically made of galvanized steel (GI), PVC, or Electrical Metallic Tubing (EMT) — that completely encloses a small number of cables inside a sealed pipe. Unlike the open systems above, conduit provides the highest level of mechanical protection: it shields cables from physical impact, moisture, rodents, and chemical exposure.
+
+The trade-off is capacity and flexibility. Because cables must be physically pulled through the inside of a tube, conduit is impractical for routing large bundles. It is designed for individual circuits or small groups of cables. Adding or replacing a cable means pulling it through the entire length of the pipe, which limits conduit to routes that rarely change.
+
+Heat dissipation is also limited because the enclosed tube traps warm air around the conductors, which can require derating (reducing the maximum current a cable is allowed to carry).
+
+In a data center, conduit is used for specific, high-protection runs rather than general cable distribution. Common examples include outdoor cable drops between buildings, buried routes under concrete slabs, short protected drops from an overhead tray down to a specific piece of equipment, and any run passing through a hazardous or wet area (such as near chilled water pipes or through a mechanical plant room).
+
+**Cable Trunking**
+
+Cable trunking is a rectangular, enclosed channel with a removable lid (or snap-on cover). It sits between a fully open tray and a fully sealed conduit on the protection spectrum. Trunking completely encloses the cables for physical protection and a clean visual appearance, but the removable cover makes it far easier to access, add, or modify cables compared to pulling them through a conduit pipe.
+
+Trunking comes in both PVC (for lightweight office and commercial environments) and steel (for industrial and infrastructure settings). Multi-compartment trunking contains internal dividers that allow power cables and data cables to run side by side within the same channel while remaining physically separated — a requirement under most electrical codes to prevent electromagnetic interference between high-voltage and low-voltage conductors.
+
+Inside a data center, steel trunking is commonly found in structured cable runs along walls, under equipment enclosures, and in areas where cables transition between zones (for example, from the grey space electrical room into the white space server hall). It provides a clean, protected pathway in areas where open trays would be visually cluttered, physically exposed to foot traffic, or where code requires enclosed containment.
+
+**Putting It All Together**
+
+In practice, a real data center uses all of these systems together, each at a different layer or zone of the facility. A typical overhead installation might stack them vertically: heavy power feeders on a cable ladder at the highest level (closest to the ceiling), perforated trays carrying mixed power and control cables on the next level down, and wire mesh baskets carrying fiber and Ethernet at the lowest level (closest to the rack tops for easy patching). Conduit handles the isolated drops and outdoor runs, and trunking provides clean, enclosed transitions along walls and through secured boundaries.
+
+Regardless of the containment type, overhead systems must abide by strict capacity limits. The Telecommunications Industry Association (TIA-942) standard limits cable tray capacity to a 40 percent fill rate, while the National Electrical Code (NEC Article 392) caps it at 50 percent. Because engineers can legally use less than half of a tray's physical volume, the outer diameter and weight of high-core-count fiber cables are critical design factors. This strict fill-rate standard is precisely why modern fiber trays have evolved from a mere 6 inches wide in the early 2000s to massive 24-inch wide trays today.
+
+| Containment Type         | Construction                                     | Ventilation | Cable Protection | Best Use in a Data Center                                        |
+| ------------------------ | ------------------------------------------------ | ----------- | ---------------- | ---------------------------------------------------------------- |
+| Cable Ladder             | Two side rails connected by spaced rungs          | Excellent   | Low              | Heavy power feeders, main backbone, long spans in grey space     |
+| Perforated Cable Tray    | Continuous metal base with punched slots/holes    | Good        | Medium           | Mixed power/data runs, secondary paths, vertical risers          |
+| Wire Mesh Basket Tray    | Open welded steel wire grid (~90% open)           | Excellent   | Low              | Fiber and Ethernet in white space, frequently changing routes    |
+| Electrical Conduit Pipes | Sealed rigid or flexible tube (GI, PVC, EMT)     | Poor        | Very High        | Outdoor drops, buried runs, wet areas, individual circuits       |
+| Cable Trunking           | Enclosed rectangular channel with removable cover | Poor        | High             | Wall runs, zone transitions, areas requiring clean appearance    |
 
 
 ### Ultra-Low Latency Cabling
@@ -305,7 +365,7 @@ Now that we understand how the room is organized into hot and cold aisles and ho
 
 **CRAC/CRAH Units (Computer Room Air Conditioners / Air Handlers)**
 
-These are massive, industrial-grade cooling units positioned around the perimeter of the room. Unlike CRAC units (which contain their own compressor-based refrigeration), CRAH units receive chilled water from an external chiller plant via pipes. They take in the hot exhaust air generated by the servers, pass it over internal chilled-water coils, and pump the resulting cold air directly into the hollow space under the raised floor.
+These are massive, industrial-grade cooling units positioned around the perimeter of the room. CRAC units contain their own internal compressor and refrigerant loop, while CRAH units receive chilled water from an external chiller plant via pipes. Despite this internal difference, both perform the same essential function: they draw in the hot exhaust air from the server aisles, pass it over their internal cooling coils, and push the resulting cold air into the pressurized plenum beneath the raised floor.
 
 <img src="../pics/crac-crah.png" width="650"/>
 
@@ -315,7 +375,7 @@ To move thousands of gallons of fluid between the indoor CRAH units and the outd
 
 **Heat Rejection Devices (Chillers & Drycoolers)**
 
-While the CRAH units handle the indoor cooling by absorbing server heat into a closed loop of water or glycol, that heat ultimately has to be removed from the building. This is handled by Heat Rejection Devices mounted outside, either on the roof or at grade level. These massive units (which can be drycoolers or air-cooled chillers) receive the hot fluid from the indoor CRAH units, use the outside ambient air to cool it back down, and then send the chilled fluid back inside. Because cooling is critical, these are typically designed with "N+1" redundancy, meaning there is always at least one extra unit ready to take over if another fails or requires maintenance.
+While the CRAH units handle the indoor cooling by absorbing server heat into a closed loop of water or glycol, that heat ultimately has to be removed from the building. This is handled by Heat Rejection Devices mounted outside, either on the roof or at grade level. These massive units (which can be drycoolers or air-cooled chillers) receive the hot fluid from the indoor CRAH units, use the outside ambient air to cool it back down, and then send the chilled fluid back inside. Like the pump room, these units are designed with N+1 redundancy to ensure continuous operation if any unit fails or requires maintenance.
 
 **Evaporative Boosting (Misters)**
 
@@ -562,7 +622,7 @@ This eliminates redundant parts, drastically reduces power consumption, and allo
 
 ## The Next Frontier: Modular and Containerized Data Centers
 
-As massive hyperscale cloud providers (like Meta, Google, and Amazon) expand globally, building traditional "brick-and-mortar" facilities from the ground up takes too long and requires massive upfront capital. To solve this, the industry developed the Modular Data Center (MDC).
+The demand for global expansion does not wait for traditional construction timelines. Building a brick-and-mortar facility from the ground up takes years and requires massive upfront capital. To solve this, the industry developed the Modular Data Center (MDC).
 
 <img src="../pics/MDC.webp" width="700"/>
 
